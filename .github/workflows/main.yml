@@ -5,14 +5,22 @@ on:
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
+
 jobs:
- build:
-  runs-on:ubuntu-latest
-      -name: checkout code
-       uses: actions/checkout@v4
-      -name: Build and push Docker image
-       uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags:latest
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t myapp:latest .
+
+      - name: Run container
+        run: docker run -d --name myapp-container -p 8080:8080 myapp:latest
+
+      - name: Verify container is running
+        run: docker ps
+
+      - name: Check container logs
+        run: docker logs myapp-container
