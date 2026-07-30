@@ -1,10 +1,10 @@
 name: build a workflow
 on:
-push:
-["main"] 
-pull-request :
-["main"]
-workflow_dispatch:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
 jobs:
  build:
   runs-on:ubuntu-latest
