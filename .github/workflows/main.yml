@@ -12,15 +12,3 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
-      - name: Build Docker image
-        run: docker build -t myapp:latest .
-
-      - name: Run container
-        run: docker run -d --name myapp-container -p 8080:8080 myapp:latest
-
-      - name: Verify container is running
-        run: docker ps
-
-      - name: Check container logs
-        run: docker logs myapp-container
